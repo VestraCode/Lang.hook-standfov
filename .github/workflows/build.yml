@@ -17,14 +17,15 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Setup NDK
+        id: setup-ndk
         uses: nttld/setup-ndk@v1
         with:
           ndk-version: r27d
-          add-to-path: false
+          add-to-path: true
 
       - name: Build
         run: |
-          ${{ steps.setup-ndk.outputs.ndk-path }}/ndk-build \
+          ndk-build \
             NDK_PROJECT_PATH=. \
             APP_BUILD_SCRIPT=jni/Android.mk \
             APP_ABI=${{ matrix.abi }} \
